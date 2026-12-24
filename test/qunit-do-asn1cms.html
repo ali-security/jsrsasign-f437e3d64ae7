@@ -1119,6 +1119,15 @@ ASN1HEX.dump(hExpect),
 "dump1");
 });
 
+test("CMSUtil.verifySignedData empty signerInfos is invalid", function() {
+  // ContentInfo(signedData) with eContent "abc" and empty signerInfos SET
+  var hEmptySI = "302a06092a864886f70d010702a01d301b0201013100301206092a864886f70d010701a0050403616263" + "3100";
+  var result = KJUR.asn1.cms.CMSUtil.verifySignedData({cms: hEmptySI});
+  equal(result.parse.cmsType, "signedData", "cmsType");
+  equal(result.parse.signerInfos.length, 0, "no signerInfos");
+  equal(result.isValid, false, "isValid");
+});
+
 test("CMSUtil.verifySignedData", function() {
   var result = KJUR.asn1.cms.CMSUtil.verifySignedData({cms: hZ3P7S});
   equal(result.isValid, true, "isValid");  

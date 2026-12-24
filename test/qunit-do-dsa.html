@@ -224,6 +224,20 @@ test("readCertPubKeyHex d1", function() {
   equal(key.x, null, "X");
 });
 
+test("setPrivate validates domain parameters and public key", function() {
+  var ONE = BigInteger.ONE;
+  var key1 = new KJUR.crypto.DSA();
+  throws(function() { key1.setPrivate(p, q, ONE, y, x); }, /invalid DSA public key/, "g=1 rejected");
+  var key2 = new KJUR.crypto.DSA();
+  throws(function() { key2.setPrivate(p, q, g, ONE, x); }, /invalid DSA public key/, "y=1 rejected");
+  var key3 = new KJUR.crypto.DSA();
+  key3.setPrivate(p, q, g, null, x);
+  equal(key3.isPrivate, true, "y optional for private key");
+  var key4 = new KJUR.crypto.DSA();
+  key4.setPrivate(p, q, g, y, x);
+  equal(key4.isPrivate, true, "valid key accepted");
+});
+
 });
 -->
 </script>
